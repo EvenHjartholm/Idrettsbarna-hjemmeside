@@ -407,8 +407,8 @@ const CourseDetailsPage: React.FC<CourseDetailsPageProps> = ({ theme }) => {
                                                 <span>Ta kontakt</span>
                                             ) : (
                                                 <div className="flex flex-col items-start leading-none gap-1">
-                                                    <span>{course.id === 'outdoor_training' ? 'Gå til treningstider' : 'Gå til kurstider'}</span>
-                                                    <span className="text-[10px] font-normal opacity-70 normal-case tracking-normal">Velg tidspunkt for å melde på</span>
+                                                    <span>{course.id === 'outdoor_training' ? 'Gå til treningstider' : 'Se kurstidene'}</span>
+                                                    <span className="text-[10px] font-normal opacity-70 normal-case tracking-normal">Velg tid og meld deg på</span>
                                                 </div>
                                             )}
                                             <ArrowRight size={20} className="group-hover:translate-x-1 transition-transform" />
@@ -582,8 +582,8 @@ const CourseDetailsPage: React.FC<CourseDetailsPageProps> = ({ theme }) => {
                             <span>Ta kontakt</span>
                         ) : (
                             <div className="flex flex-col items-center leading-none gap-1">
-                                <span className="text-lg">{course.id === 'outdoor_training' ? 'GÅ TIL TRENINGSTIDER' : 'GÅ TIL KURSTIDER'}</span>
-                                <span className="text-[10px] opacity-80 font-normal normal-case tracking-wide">Velg tidspunkt for å melde på</span>
+                                <span className="text-lg">{course.id === 'outdoor_training' ? 'GÅ TIL TRENINGSTIDER' : 'SE KURSTIDENE'}</span>
+                                <span className="text-[10px] opacity-80 font-normal normal-case tracking-wide">Velg tid og meld deg på</span>
                             </div>
                         )}
                         <ArrowRight size={24} />
