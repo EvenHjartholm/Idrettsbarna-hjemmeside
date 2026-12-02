@@ -323,7 +323,7 @@ const Schedule: React.FC<ScheduleProps> = ({ onSelectCourse, isModal = false, co
               Tidspunkt
             </span>
             <h2 className="text-4xl md:text-5xl font-serif text-white mt-6 mb-4">
-              Kursoversikt August 2026
+              Kursoversikt {SEMESTER.kortnavn}
             </h2>
             <p className="text-stone-400 font-light italic">
               Oppstart uke 1 • 23 kursdager
@@ -423,7 +423,7 @@ const Schedule: React.FC<ScheduleProps> = ({ onSelectCourse, isModal = false, co
               TIDS<br />PLAN
             </h2>
             <div className="text-right mt-8 md:mt-0">
-              <p className="text-xl font-bold uppercase tracking-widest">August 2026</p>
+              <p className="text-xl font-bold uppercase tracking-widest">{SEMESTER.kortnavn}</p>
               <p className="text-zinc-500 font-medium">Oppstart uke 1 • 23 kursdager</p>
             </div>
           </div>
@@ -780,7 +780,7 @@ const Schedule: React.FC<ScheduleProps> = ({ onSelectCourse, isModal = false, co
           ) : (
             <div className="text-center w-full">
               <h3 className="text-3xl md:text-4xl font-bold text-white mb-6">
-                Kurstider August 2026
+                Kurstider {SEMESTER.kortnavn}
               </h3>
               <div className="flex flex-col items-center gap-3 text-slate-300">
                 <div className="flex flex-wrap justify-center gap-x-6 gap-y-2 text-base">

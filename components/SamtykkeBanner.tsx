@@ -8,8 +8,9 @@ import { hentSamtykke, settSamtykke, lastSporereHvisSamtykket } from '../utils/s
  * Vises bare til den som ikke har svart. Har de svart før, kommer det ikke
  * opp igjen — og har de sagt ja, lastes sporerne med en gang.
  *
- * Teksten er kort med vilje. Kravet er at samtykket skal være informert,
- * ikke at alt skal stå i banneret. Hvilke verktøy som brukes, hva de mottar
+ * Teksten er kort med vilje, men sier hva et ja gjelder: statistikk og
+ * annonsemåling hos Google og Meta. Kravet er at samtykket skal være
+ * informert, ikke at alt skal stå i banneret. Hvilke verktøy som brukes, hva de mottar
  * og hvorfor, står i personvernerklæringen — som det lenkes rett til. Det er
  * måten de fleste gjør det på, og den som faktisk blir lest.
  *
@@ -52,7 +53,7 @@ const SamtykkeBanner: React.FC = () => {
                 den skal bare ikke ta halve siden. */}
             <div className="max-w-lg mx-auto bg-white rounded-xl border border-slate-200 shadow-2xl px-4 py-3 flex items-center gap-3">
                 <p className="text-[13px] text-slate-600 leading-snug font-light flex-1">
-                    Vi bruker cookies.{' '}
+                    Vi bruker cookies til statistikk og til å måle annonser hos Google og Meta.{' '}
                     <Link
                         to="/personvern"
                         className="text-slate-900 underline underline-offset-2 hover:no-underline"

@@ -144,10 +144,18 @@ const PersonvernPage: React.FC = () => {
                                     <li><span className="text-slate-900 font-medium">Supabase</span> — database, innlogging og fillagring. Ligger i Irland (EU).</li>
                                     <li><span className="text-slate-900 font-medium">Resend</span> — sender e-postene våre. Mottar din e-postadresse, ditt og barnets navn, kursnavn og oppstartsdato. Lagrer i USA.</li>
                                     <li><span className="text-slate-900 font-medium">PowerOffice Go</span> — fakturering. Navn, adresse, e-post, telefon og fakturalinjer. Ligger i Norge.</li>
-                                    <li><span className="text-slate-900 font-medium">Vercel</span> — serverer nettsidene. Behandler ingen personopplysninger, men driftslogger kan inneholde IP-adresse.</li>
+                                    <li><span className="text-slate-900 font-medium">Vercel</span> — serverer nettsidene og teller besøk. Driftslogger kan inneholde IP-adresse.</li>
                                 </ul>
                                 <p className="mt-6">
-                                    På nettsidene våre bruker vi i tillegg <span className="text-slate-900 font-medium">Google
+                                    <span className="text-slate-900 font-medium">Vi teller besøk på nettsidene</span> med
+                                    Vercel Web Analytics. Det skjer uten informasjonskapsler, og
+                                    ingenting lagres på enheten din. Vi ser hvilke sider som blir
+                                    lest, hvilket nettsted besøket kom fra, land, og om det var mobil
+                                    eller PC. Vi ser ikke hvem du er, og kan ikke følge deg fra dag
+                                    til dag. Navn og annet fra adressen sendes aldri med.
+                                </p>
+                                <p className="mt-4">
+                                    Sier du ja til informasjonskapsler, bruker vi i tillegg <span className="text-slate-900 font-medium">Google
                                     Analytics</span> for å se hvordan sidene brukes, og <span className="text-slate-900 font-medium">Google
                                     Ads</span> og <span className="text-slate-900 font-medium">Meta-piksel</span> for å
                                     måle effekten av annonsene våre. Disse mottar opplysninger om
@@ -155,8 +163,15 @@ const PersonvernPage: React.FC = () => {
                                 </p>
                                 <p className="mt-4">
                                     <span className="text-slate-900 font-medium">Vi sender ikke påmeldinger til
-                                    Meta eller andre annonsenettverk.</span> Melder du barnet ditt på
-                                    et kurs, blir det hos oss.
+                                    Meta.</span> Har du sagt ja til informasjonskapsler, får Google vite
+                                    at en påmelding ble sendt fra nettleseren din, hvilket kurs det
+                                    gjaldt, prisen og et referansenummer. Det bruker vi til å se
+                                    hvilke annonser som virker. Sender du kontaktskjemaet, får Google
+                                    og Meta vite at et skjema ble sendt, ikke hva du skrev.
+                                </p>
+                                <p className="mt-4">
+                                    Navn, e-post, telefon og opplysninger om barnet sendes aldri til
+                                    Google eller Meta. Har du sagt nei, sendes ingenting dit.
                                 </p>
                                 <p className="mt-4">
                                     Selve portalen, der du logger inn, har ingen sporingsverktøy og
@@ -266,9 +281,11 @@ const PersonvernPage: React.FC = () => {
                                 </p>
                                 <p className="mb-4">
                                     <span className="text-slate-900 font-medium">På nettsidene våre</span> settes det
-                                    i tillegg informasjonskapsler fra Google Analytics, Google Ads
-                                    og Meta. De brukes til statistikk og til å måle effekten av
-                                    annonsene våre.
+                                    ingen informasjonskapsler før du har svart. Sier du ja, settes
+                                    informasjonskapsler fra Google Analytics, Google Ads og Meta. De
+                                    brukes til statistikk og til å måle effekten av annonsene våre.
+                                    Besøkstellingen i punkt 4 bruker ikke informasjonskapsler, og
+                                    går uansett hva du svarer.
                                 </p>
                                 <p className="mb-4">
                                     Du velger selv om vi får bruke dem, og du kan ombestemme deg
@@ -287,7 +304,7 @@ const PersonvernPage: React.FC = () => {
 
                         <div className="mt-16 pt-8 border-t border-slate-100 text-center">
                             <p className="text-slate-400 text-sm font-medium uppercase tracking-widest">
-                                Sist oppdatert: 18. oktober 2026
+                                Sist oppdatert: 2. desember 2026
                             </p>
                         </div>
                     </div>

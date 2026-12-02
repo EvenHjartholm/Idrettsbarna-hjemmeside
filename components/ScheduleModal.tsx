@@ -3,7 +3,7 @@ import { createPortal } from 'react-dom';
 import { X, Calendar } from 'lucide-react';
 import Schedule from './Schedule';
 import { Theme } from '../types';
-import { SCHEDULE_DATA as SCHEDULE_FALLBACK } from '../constants';
+import { SCHEDULE_DATA as SCHEDULE_FALLBACK, SEMESTER } from '../constants';
 import { useCourseAvailability, medLivePlasstall } from '../services/courseAvailability';
 
 interface ScheduleModalProps {
@@ -174,7 +174,7 @@ const ScheduleModal: React.FC<ScheduleModalProps> = ({ isOpen, onClose, onSelect
                         <p className={`text-[10px] md:text-xs text-center uppercase tracking-wide font-bold ${
                             isNordic ? 'text-slate-600' : 'text-slate-400'
                         }`}>
-                            Risenga • 17 Kursdager • Oppstart 19. & 20. August
+                            Risenga • {SEMESTER.kursdagerTekst} • Oppstart {SEMESTER.oppstartKort}
                         </p>
 
                         {/* Filter Buttons (No Trinn 1 Label) */}

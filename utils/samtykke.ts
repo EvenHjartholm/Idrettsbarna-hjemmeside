@@ -27,6 +27,40 @@ const META_PIKSEL_ID = '275364239776475';
 const iNettleser = () => typeof window !== 'undefined' && typeof document !== 'undefined';
 
 /**
+ * Velkomstsidene har navn i adressen: ?barn=, ?foresatt=, kurs, dag og tid.
+ * De kommer fra lenker i e-postene våre. Google og Meta leser hele adressen
+ * av seg selv, så her lastes de ikke i det hele tatt, og det sendes ingen
+ * sidevisning — heller ikke når noen har sagt ja.
+ */
+export function erVelkomstside(sti?: string): boolean {
+    if (!iNettleser() && sti === undefined) return false;
+    return (sti ?? window.location.pathname).startsWith('/velkommen');
+}
+
+/**
+ * Det eneste fra adressen som får følge med til Google: hvilken annonse
+ * eller kampanje noen kom fra. Alt annet i spørredelen kuttes, så et navn
+ * eller en e-postadresse i en lenke aldri havner i en måling.
+ */
+const TILLATTE_PARAMETERE = [
+    'utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'utm_id',
+    'gclid', 'gbraid', 'wbraid', 'fbclid',
+];
+
+/** Adressen slik den sendes i målinger: sti pluss kampanjemerking. */
+export function renAdresse(): { adresse: string; sti: string } {
+    const inn = new URLSearchParams(window.location.search);
+    const ut = new URLSearchParams();
+    for (const n of TILLATTE_PARAMETERE) {
+        const v = inn.get(n);
+        if (v) ut.set(n, v);
+    }
+    const q = ut.toString();
+    const sti = window.location.pathname + (q ? '?' + q : '');
+    return { adresse: window.location.origin + sti, sti };
+}
+
+/**
  * Hva brukeren har svart, eller null om de ikke har tatt stilling ennå.
  *
  * Leses i try/catch: i privat vindu eller med blokkerte informasjonskapsler
@@ -93,8 +127,14 @@ export function settSamtykke(svar: Samtykke): void {
         // Kan ikke lagres i privat vindu. Sporerne lastes likevel for denne
         // økta hvis de sa ja — spørsmålet kommer bare igjen neste gang.
     }
-    if (svar === 'ja') lastSporere();
-    else slettSporingskapsler();
+    if (svar === 'ja') {
+        lastSporere();
+        // Siden de står på er ikke talt ennå — sporerne fantes ikke da den
+        // ble åpnet.
+        sendSidevisning();
+    } else {
+        slettSporingskapsler();
+    }
 }
 
 /**
@@ -117,6 +157,19 @@ export function nullstillSamtykke(): void {
 
 let lastet = false;
 
+function ryddAdressefeltet(): void {
+    try {
+        const { sti } = renAdresse();
+        if (sti !== window.location.pathname + window.location.search) {
+            // Samme history.state som før — ruteren har sin egen nøkkel der.
+            window.history.replaceState(window.history.state, '', sti + window.location.hash);
+        }
+    } catch {
+        // Kan ikke adressen ryddes, lastes sporerne likevel. Velkomstsidene
+        // er uansett holdt utenfor.
+    }
+}
+
 /**
  * Laster Google Analytics, Google Ads og Meta-pikselen.
  *
@@ -124,8 +177,14 @@ let lastet = false;
  * sidelasting hvis brukeren sa ja tidligere.
  */
 export function lastSporere(): void {
-    if (!iNettleser() || lastet) return;
+    if (!iNettleser() || lastet || erVelkomstside()) return;
     lastet = true;
+
+    // Google Ads og Meta leser adressefeltet selv, uansett hva vi sender
+    // dem. Derfor ryddes adressefeltet før de lastes: kampanjemerkingen
+    // blir stående, alt annet i spørredelen fjernes. Ingen sider utenom
+    // velkomstsidene bruker spørredelen til noe, så ingenting går tapt.
+    ryddAdressefeltet();
 
     // ── Google Analytics og Google Ads ──
     const gaSkript = document.createElement('script');
@@ -135,10 +194,20 @@ export function lastSporere(): void {
 
     const w = window as any;
     w.dataLayer = w.dataLayer || [];
-    function gtag(...args: any[]) { w.dataLayer.push(args); }
+    // Må være `arguments`, ikke en vanlig liste. Googles skript behandler
+    // bare arguments-objekter i dataLayer; en liste blir liggende ulest.
+    // Fra 18.10.2026 til 02.12.2026 sto det `...args` og `push(args)` her,
+    // og da gikk ingen måling til Google — heller ikke for dem som sa ja.
+    const gtag: any = function () {
+        // eslint-disable-next-line prefer-rest-params
+        w.dataLayer.push(arguments);
+    };
     w.gtag = gtag;
     gtag('js', new Date());
-    gtag('config', GA_ID);
+    // send_page_view: false — sidevisningene sendes fra sendSidevisning(),
+    // med en adresse vi selv har renset. Ellers sender Google hele
+    // adressen av seg selv.
+    gtag('config', GA_ID, { send_page_view: false });
     gtag('config', GOOGLE_ADS_ID);
 
     // ── Meta-pikselen ──
@@ -150,6 +219,11 @@ export function lastSporere(): void {
     fbq.loaded = true;
     fbq.version = '2.0';
     fbq.queue = [];
+    // Pikselen sender ellers en sidevisning selv hver gang adressen
+    // endres, og overser dem vi sender. Vi vil ha det motsatt: bare våre
+    // egne, fra sendSidevisning(), én per side og aldri på velkomstsidene.
+    fbq.disablePushState = true;
+    fbq.allowDuplicatePageViews = true;
     w.fbq = fbq;
     w._fbq = fbq;
 
@@ -159,7 +233,36 @@ export function lastSporere(): void {
     document.head.appendChild(metaSkript);
 
     fbq('init', META_PIKSEL_ID);
-    fbq('track', 'PageView');
+}
+
+let sistSendt: string | null = null;
+
+/**
+ * Sender én sidevisning til Google Analytics og Meta.
+ *
+ * Kalles når adressen endres, og én gang rett etter at noen har sagt ja.
+ * Gjør ingenting uten samtykke (da finnes verken gtag eller fbq), og
+ * ingenting på velkomstsidene. Samme side sendes ikke to ganger på rad.
+ */
+export function sendSidevisning(): void {
+    if (!iNettleser() || erVelkomstside()) return;
+    const w = window as any;
+    const harGtag = typeof w.gtag === 'function';
+    const harFbq = typeof w.fbq === 'function';
+    if (!harGtag && !harFbq) return;
+
+    const { adresse, sti } = renAdresse();
+    if (adresse === sistSendt) return;
+    sistSendt = adresse;
+
+    if (harGtag) {
+        w.gtag('event', 'page_view', {
+            page_location: adresse,
+            page_path: sti,
+            page_title: document.title,
+        });
+    }
+    if (harFbq) w.fbq('track', 'PageView');
 }
 
 /**
