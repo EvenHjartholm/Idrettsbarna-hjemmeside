@@ -1,7 +1,7 @@
 import React, { useEffect } from 'react';
 import { X, Clock, Calendar, CheckCircle, ArrowRight, Info, MapPin } from 'lucide-react';
 import { ServiceItem, Theme } from '../types';
-import { inngangsbillettTekst } from '../constants';
+import { SEMESTER, inngangsbillettTekst } from '../constants';
 
 interface CourseSelectionModalProps {
     isOpen: boolean;
@@ -37,9 +37,9 @@ const CourseSelectionModal: React.FC<CourseSelectionModalProps> = ({ isOpen, onC
 
     // Helper to get start date based on day
     const getStartDate = (day: string) => {
-        if (day.toLowerCase().includes('onsdag')) return '19. aug';
-        if (day.toLowerCase().includes('torsdag')) return '20. aug';
-        return 'August';
+        if (day.toLowerCase().includes('onsdag')) return SEMESTER.onsdag.startTekst;
+        if (day.toLowerCase().includes('torsdag')) return SEMESTER.torsdag.startTekst;
+        return 'januar 2027';
     };
 
     // Construct full title: "Level: AgeGroup"

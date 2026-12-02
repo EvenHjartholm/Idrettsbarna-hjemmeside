@@ -9,7 +9,7 @@
  * Ingen persondata (navn, e-post, telefon, fødselsdato) sendes til Meta.
  */
 
-import { harSagtJa } from './samtykke';
+import { harSagtJa, sendSidevisning } from './samtykke';
 
 const PIXEL_ID = '275364239776475';
 
@@ -66,7 +66,9 @@ async function sendToCapi(
                 event_name: eventName,
                 event_id: eventId,
                 event_time: eventTime,
-                event_source_url: window.location.href,
+                // Bare stien. Spørredelen kan inneholde navn fra lenker
+                // i e-postene våre, og den skal ikke til Meta.
+                event_source_url: window.location.origin + window.location.pathname,
                 custom_data: customData || {},
             }),
         });
@@ -99,12 +101,11 @@ function sendToPixel(
 
 /**
  * Track PageView — browser Pixel only (no CAPI).
- * Called by AnalyticsTracker on every route change.
+ * Sidevisninger sendes nå samlet fra sendSidevisning() i samtykke.ts.
+ * Denne står igjen for eldre kall.
  */
 export function trackPageView(): void {
-    if (typeof (window as any).fbq === 'function') {
-        (window as any).fbq('track', 'PageView');
-    }
+    sendSidevisning();
 }
 
 /**

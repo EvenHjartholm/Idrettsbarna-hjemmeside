@@ -249,7 +249,7 @@ const BabysvommingLandingPage: React.FC<BabysvommingLandingPageProps> = ({ theme
                     </span>
                     <h1 className={`text-5xl md:text-7xl lg:text-[5.5rem] font-serif font-light leading-[1.1] tracking-tight ${colors.text}`}>
                        Babysvømming i Asker<br/>
-                       <span className={`italic ${colors.textLight} text-2xl md:text-3xl block mt-4`}>– Varmt vann. Trygg start. Oppstart august.</span>
+                       <span className={`italic ${colors.textLight} text-2xl md:text-3xl block mt-4`}>– Varmt vann. Trygg start. Oppstart 6. og 7. januar.</span>
                     </h1>
                  </div>
 
@@ -324,7 +324,7 @@ const BabysvommingLandingPage: React.FC<BabysvommingLandingPageProps> = ({ theme
                        <CreditCard size={24} className={colors.icon} />
                     </div>
                     <h3 className={`text-lg font-serif ${colors.text} mb-2`}>Pris</h3>
-                     <p className={`${colors.text} font-bold text-xl`}>Kr 3 145,-</p>
+                     <p className={`${colors.text} font-bold text-xl`}>Kr 4 255,-</p>
                      <p className={`${colors.textMuted} text-sm mt-1`}>ca. 185 kr per gang · 23 kursdager</p>
                      <p className={`${colors.text} text-sm font-semibold mt-2`}>Inngangsbillett er ikke inkludert og kommer i tillegg</p>
                      <p className={`${colors.textMuted} text-xs mt-1`}>Faktura sendes per e-post</p>

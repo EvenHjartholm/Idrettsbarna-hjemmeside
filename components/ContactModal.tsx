@@ -5,6 +5,7 @@ import emailjs from '@emailjs/browser';
 import { SERVICES } from '../constants';
 import { Theme } from '../types';
 import { trackLead } from '../utils/metaPixel';
+import { tellKontaktSendt } from '../utils/besokstelling';
 
 interface ContactModalProps {
     isOpen: boolean;
@@ -86,6 +87,10 @@ const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose, selectedSe
                 // but we can keep it for cleaner state if they don't close immediately.
                 setFormData({ name: '', email: '', message: '' });
                 
+                // Telles for alle, uten informasjonskapsler. Bare at skjemaet
+                // ble sendt, og hvor besøket kom fra.
+                tellKontaktSendt();
+
                 // Analytics Event: Lead Generation
                 if (typeof (window as any).gtag === 'function') {
                     (window as any).gtag('event', 'generate_lead', {

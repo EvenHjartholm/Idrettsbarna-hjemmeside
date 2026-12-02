@@ -1,22 +1,23 @@
 import { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
-import { trackPageView } from '../utils/metaPixel';
+import { lastSporereHvisSamtykket, sendSidevisning } from '../utils/samtykke';
 
+/**
+ * Sender en sidevisning til Google Analytics og Meta hver gang adressen
+ * endres — men bare for dem som har sagt ja, aldri på velkomstsidene, og
+ * uten annet fra adressen enn kampanjemerkingen. Se utils/samtykke.ts.
+ *
+ * Tellingen av alle besøk (uten informasjonskapsler) går et annet sted:
+ * utils/besokstelling.ts.
+ */
 const AnalyticsTracker = () => {
   const location = useLocation();
 
   useEffect(() => {
-    // GA4 Page View
-    if (typeof (window as any).gtag === 'function') {
-      (window as any).gtag('event', 'page_view', {
-        page_path: location.pathname + location.search,
-        page_location: window.location.href,
-        page_title: document.title,
-      });
-    }
-
-    // Meta Pixel Page View (browser only — no CAPI)
-    trackPageView();
+    // Kom noen inn på en velkomstside, ble ikke sporerne lastet der. Går de
+    // videre til resten av nettstedet, lastes de her.
+    lastSporereHvisSamtykket();
+    sendSidevisning();
   }, [location]);
 
   return null;

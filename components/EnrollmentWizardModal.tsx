@@ -2,7 +2,8 @@ import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { createPortal } from 'react-dom';
 import { X, ChevronRight, ChevronLeft, CheckCircle, User, Baby, MapPin, FileText, Send, AlertCircle, Info, Calendar, Clock, ArrowRight, ChevronDown, ChevronUp } from 'lucide-react';
 import { Theme, EnrollmentFormData } from '../types';
-import { SERVICES, SCHEDULE_DATA as SCHEDULE_FALLBACK, inngangsbillettTekst } from '../constants';
+import { SERVICES, SCHEDULE_DATA as SCHEDULE_FALLBACK, SEMESTER, inngangsbillettTekst } from '../constants';
+import { tellSkjemaApnet, tellSoknadSendt } from '../utils/besokstelling';
 import { useCourseAvailability, medLivePlasstall } from '../services/courseAvailability';
 import { buildBookingPayload, PORTAL_FALLBACK_COURSE_ID } from '../utils/bookingPayload';
 import TermsModal from './TermsModal';
@@ -142,6 +143,8 @@ const EnrollmentWizardModal: React.FC<EnrollmentWizardModalProps> = ({ isOpen, o
             if (selectedCourse) {
                 setFormData(prev => ({ ...prev, selectedCourse }));
             }
+            // Telles for alle, uten informasjonskapsler. Bare kursnavnet.
+            tellSkjemaApnet(selectedCourse || '');
             // Lock body scroll
             document.body.style.overflow = 'hidden';
         } else {
@@ -439,6 +442,10 @@ const EnrollmentWizardModal: React.FC<EnrollmentWizardModalProps> = ({ isOpen, o
             console.log("Påmelding lagret + e-poster sendt via Resend ✓ | transactionId:", transactionId);
             setStatus('success');
 
+            // Telles for alle, uten informasjonskapsler: kursnavn og hvor
+            // besøket kom fra. Ingen navn, ingen opplysninger om barnet.
+            tellSoknadSendt(formData.selectedCourse);
+
             // Analytics Event: Purchase / Sign Up
             if (typeof (window as any).gtag === 'function') {
                 (window as any).gtag('event', 'sign_up', {
@@ -694,10 +701,9 @@ const EnrollmentWizardModal: React.FC<EnrollmentWizardModalProps> = ({ isOpen, o
 
                                     const fullTitle = ageGroup ? `${level}: ${ageGroup}` : level;
                                     const getStartDate = (d: string) => {
-                                        if (d.toLowerCase().includes('onsdag')) return '19. aug';
-                                        if (d.toLowerCase().includes('torsdag')) return '20. aug';
-                                        if (d.toLowerCase().includes('tirsdag')) return '19. aug';
-                                        return 'August';
+                                        if (d.toLowerCase().includes('onsdag')) return SEMESTER.onsdag.startTekst;
+                                        if (d.toLowerCase().includes('torsdag')) return SEMESTER.torsdag.startTekst;
+                                        return 'januar 2027';
                                     };
 
                                     return (
@@ -1357,9 +1363,9 @@ const EnrollmentWizardModal: React.FC<EnrollmentWizardModalProps> = ({ isOpen, o
                                 const fullTitle = ageGroup ? `${level}: ${ageGroup}` : level;
 
                                 const getStartDate = (d: string) => {
-                                    if (d.toLowerCase().includes('onsdag')) return '19. aug';
-                                    if (d.toLowerCase().includes('torsdag')) return '20. aug';
-                                    return 'August';
+                                    if (d.toLowerCase().includes('onsdag')) return SEMESTER.onsdag.startTekst;
+                                    if (d.toLowerCase().includes('torsdag')) return SEMESTER.torsdag.startTekst;
+                                    return 'januar 2027';
                                 };
 
                                 return (
