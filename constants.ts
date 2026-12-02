@@ -187,34 +187,38 @@ export const SERVICES: ServiceItem[] = [
   {
     id: "baby",
     title: "Babysvømming",
-    description: "En trygg start i varmt vann. Nærhet, glede og vanntilvenning for de aller minste.",
+    description: "En god stund i varmt vann for deg og babyen. Nærhet, lek og trygghet fra første dag.",
     iconName: "Baby",
     imageUrl: "/images/baby_underwater_bw.jpg",
     ageRange: "0 - 1 år",
     details: {
-      fullDescription: `**Babysvømming i Asker – en trygg og god start i vann**
+      fullDescription: `**Babysvømming i Asker – en fin og nyttig aktivitet dere gjør sammen**
 
-Babysvømming gir barnet en trygg og positiv opplevelse i vann – sammen med deg som forelder. Hos Lær å svømme legger vi vekt på ro, nærhet og mestring.
+Babysvømming er en fin og nyttig aktivitet for deg og babyen. Dere foresatte blir trygge på å håndtere babyen både over og under vann, og dere får oppleve hvor gøy det er å være i vannet sammen.
 
-**Hvem passer babysvømming for?**
+Vi liker å utfordre dere litt. På kurset øver vi på fremdrift, på å flyte på mage og rygg, og på å bli trygge på dykking. Både babyen og dere voksne får kjenne på mestring.
+
+Her blir dere også kjent med andre på kurset. Kanskje har dere en barselgruppe dere vil gå sammen med?
+
+Når kurset er ferdig, har dere det så mye gøyere i vannet. Enten dere er på ferie, bader i sjøen eller tar en tur i bassenget her hjemme.
+
+**Hvem kan bli med?**
 • Babyer fra 6 uker
 • Navlen må være grodd
 • Babyen bør veie minst 4 kg
-• Forelder er alltid med i vannet
+• En forelder er alltid med i vannet
 
-**Hva lærer babyen?**
-• Trygghet og ro i vann
-• Flyt og bevegelse
-• Enkle dykkeøvelser tilpasset barnets utvikling
-• Positive sanseopplevelser
-
-Alt skjer på barnets premisser – uten press.
+**Dette øver vi på**
+• Fremdrift i vannet
+• Å flyte på mage og rygg
+• Å bli trygge på dykking
+• Mestring for både baby og foresatte
 
 **Praktisk informasjon**
-• Sted: Risenga svømmehall, Asker
-• Varmt vann (34 grader)
-• Tilpassede grupper
-• Erfarne instruktører`,
+• Varmtvannsbassenget på Risenga svømmehall i Asker
+• 34 grader i vannet
+• 30 minutter hver gang
+• Små grupper og erfarne instruktører`,
       price: "Kr 4 255,-",
       duration: "30 minutter",
       location: "Risenga Svømmehall (Varmtvannsbasseng), Asker",
@@ -223,7 +227,7 @@ Alt skjer på barnets premisser – uten press.
       whatToBring: ["Godkjent badebleie (obligatorisk)", "Håndklær", "Såpe til dusj"],
       learningGoals: ["Trygghet og dykking", "Rotasjon og balanse", "Selvberging", "Sosialt samspill"],
       startDate: "Oppstart 6. og 7. januar 2027",
-      geoIntro: "Babysvømming i Asker for babyer fra 6 uker. Trygg vanntilvenning i varmtvannsbasseng på Risenga. Små grupper og erfarne instruktører.",
+      geoIntro: "Bli med på babysvømming i Asker! En rolig og koselig stund i vannet for deg og babyen, i varmtvannsbassenget på Risenga. Fra 6 uker, i små grupper.",
       faqs: [
         {
           question: "Hvor gammel må barnet være for å starte?",
@@ -231,15 +235,15 @@ Alt skjer på barnets premisser – uten press.
         },
         {
           question: "Må forelder være med i vannet?",
-          answer: "Ja, på babysvømming er en forelder alltid med i vannet sammen med barnet. Dette skaper trygghet og nærhet."
+          answer: "Ja, en forelder er alltid med i vannet. Dere lærer sammen, og du blir trygg på å håndtere babyen i vann."
         },
         {
           question: "Er babysvømming trygt?",
-          answer: "Ja. All undervisning foregår rolig og på barnets premisser, med fokus på trygghet og positive opplevelser."
+          answer: "Ja. Erfarne instruktører viser dere hvordan, steg for steg, og dere blir trygge på å håndtere babyen både over og under vann."
         },
         {
           question: "Hvilket basseng brukes?",
-          answer: "Kursene holdes i varmtvannsbassenget på Risenga svømmehall i Asker, som holder 34 grader – perfekt for babyer."
+          answer: "Varmtvannsbassenget på Risenga svømmehall i Asker. Vannet holder 34 grader, så babyen holder seg god og varm."
         },
         {
           question: "Hva trenger vi av utstyr?",
