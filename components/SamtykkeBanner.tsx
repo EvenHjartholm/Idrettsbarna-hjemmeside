@@ -17,6 +17,9 @@ import { hentSamtykke, settSamtykke, lastSporereHvisSamtykket } from '../utils/s
  * Ingenting lastes før noen har trykket. Lukker de siden uten å velge,
  * telles det som nei — taushet er ikke samtykke.
  *
+ * «Nei» heter «Bare nødvendige» (03.12.2026): det sier hva som skjer, og
+ * er like lett å velge som «Godta». Teksten sier hvorfor vi spør.
+ *
  * Knappene er likeverdige med vilje. Et «nei» som er grått og lite, mens
  * «ja» lyser, er ikke et reelt valg.
  */
@@ -43,7 +46,7 @@ const SamtykkeBanner: React.FC = () => {
             aria-label="Informasjonskapsler"
             /* pb-24 på mobil: nettstedet har sin egen faste bunnlinje med
                «Til kurstider» og «Kontakt oss», 67 piksler høy. Uten dette
-               havner samtykkeknappene i samme strek som dem, og «Nei takk»
+               havner samtykkeknappene i samme strek som dem, og «Bare nødvendige»
                blir vanskelig å treffe. Et valg som er vanskelig å ta er
                ikke et reelt valg. */
             className="fixed inset-x-0 bottom-0 z-[100] p-3 pb-24 sm:p-4 animate-fade-in"
@@ -51,9 +54,10 @@ const SamtykkeBanner: React.FC = () => {
             {/* Midtstilt nederst, og hvit uten gjennomsiktighet. Et samtykke
                 som er lett å overse er ikke et reelt valg — boksen skal ses,
                 den skal bare ikke ta halve siden. */}
-            <div className="max-w-lg mx-auto bg-white rounded-xl border border-slate-200 shadow-2xl px-4 py-3 flex items-center gap-3">
+            <div className="max-w-xl mx-auto bg-white rounded-xl border border-slate-200 shadow-2xl px-4 py-3 flex flex-col sm:flex-row sm:items-center gap-3">
                 <p className="text-[13px] text-slate-600 leading-snug font-light flex-1">
-                    Vi bruker cookies til statistikk og til å måle annonser hos Google og Meta.{' '}
+                    Godtar du cookies, ser vi hvilke annonser som hjelper familier å finne oss.
+                    Gjelder statistikk og måling hos Google og Meta.{' '}
                     <Link
                         to="/personvern"
                         className="text-slate-900 underline underline-offset-2 hover:no-underline"
@@ -65,15 +69,15 @@ const SamtykkeBanner: React.FC = () => {
                 <div className="flex gap-1.5 shrink-0">
                     <button
                         onClick={() => svar('ja')}
-                        className="px-3.5 py-3 sm:py-1.5 rounded-full bg-slate-900 text-white text-[13px] font-medium hover:bg-slate-800 transition-colors whitespace-nowrap"
+                        className="flex-1 sm:flex-none px-3.5 py-3 sm:py-1.5 rounded-full bg-slate-900 text-white text-[13px] font-medium hover:bg-slate-800 transition-colors whitespace-nowrap"
                     >
                         Godta
                     </button>
                     <button
                         onClick={() => svar('nei')}
-                        className="px-3.5 py-3 sm:py-1.5 rounded-full bg-white text-slate-700 text-[13px] font-medium border border-slate-300 hover:bg-slate-50 transition-colors whitespace-nowrap"
+                        className="flex-1 sm:flex-none px-3.5 py-3 sm:py-1.5 rounded-full bg-white text-slate-700 text-[13px] font-medium border border-slate-300 hover:bg-slate-50 transition-colors whitespace-nowrap"
                     >
-                        Nei takk
+                        Bare nødvendige
                     </button>
                 </div>
             </div>
