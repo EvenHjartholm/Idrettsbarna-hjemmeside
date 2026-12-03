@@ -56,8 +56,7 @@ const SamtykkeBanner: React.FC = () => {
                 den skal bare ikke ta halve siden. */}
             <div className="max-w-xl mx-auto bg-white rounded-xl border border-slate-200 shadow-2xl px-4 py-3 flex flex-col sm:flex-row sm:items-center gap-3">
                 <p className="text-[13px] text-slate-600 leading-snug font-light flex-1">
-                    Godtar du cookies, ser vi hvilke annonser som hjelper familier å finne oss.
-                    Gjelder statistikk og måling hos Google og Meta.{' '}
+                    Cookies gir oss statistikk og viser hvilke annonser hos Google og Meta som virker.{' '}
                     <Link
                         to="/personvern"
                         className="text-slate-900 underline underline-offset-2 hover:no-underline"
