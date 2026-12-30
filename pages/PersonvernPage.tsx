@@ -145,6 +145,7 @@ const PersonvernPage: React.FC = () => {
                                     <li><span className="text-slate-900 font-medium">Resend</span> — sender e-postene våre. Mottar din e-postadresse, ditt og barnets navn, kursnavn og oppstartsdato. Lagrer i USA.</li>
                                     <li><span className="text-slate-900 font-medium">PowerOffice Go</span> — fakturering. Navn, adresse, e-post, telefon og fakturalinjer. Ligger i Norge.</li>
                                     <li><span className="text-slate-900 font-medium">Vercel</span> — serverer nettsidene og teller besøk. Driftslogger kan inneholde IP-adresse.</li>
+                                    <li><span className="text-slate-900 font-medium">Cloudflare</span> — sjekker at den som sender påmeldingen, ikke er en robot. Får IP-adressen og tekniske opplysninger om nettleseren, men ikke det du skriver i skjemaet.</li>
                                 </ul>
                                 <p className="mt-6">
                                     <span className="text-slate-900 font-medium">Vi teller besøk på nettsidene</span> med
