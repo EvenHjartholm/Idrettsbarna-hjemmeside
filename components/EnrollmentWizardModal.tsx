@@ -6,6 +6,7 @@ import { SERVICES, SCHEDULE_DATA as SCHEDULE_FALLBACK, SEMESTER, inngangsbillett
 import { tellSkjemaApnet, tellSoknadSendt } from '../utils/besokstelling';
 import { useCourseAvailability, medLivePlasstall } from '../services/courseAvailability';
 import { buildBookingPayload, PORTAL_FALLBACK_COURSE_ID } from '../utils/bookingPayload';
+import { useRobotsjekk } from '../utils/robotsjekk';
 import TermsModal from './TermsModal';
 import SeaCreature from './SeaCreature';
 // Meta-sporing er fjernet fra påmeldingen. Se forklaringen der hendelsene
@@ -72,7 +73,10 @@ const EnrollmentWizardModal: React.FC<EnrollmentWizardModalProps> = ({ isOpen, o
     const [showTerms, setShowTerms] = useState(false);
     const [expandedInfo, setExpandedInfo] = useState(false);
     const [status, setStatus] = useState<'idle' | 'submitting' | 'success' | 'error'>('idle');
+    /** Teksten serveren ga da den sa nei. Tom når vi ikke vet om søknaden kom fram. */
+    const [avvistTekst, setAvvistTekst] = useState('');
     const [errors, setErrors] = useState<Record<string, string>>({});
+    const robotsjekk = useRobotsjekk(isOpen && step === 5);
     const [isShaking, setIsShaking] = useState(false);
     const [showErrorToast, setShowErrorToast] = useState(false);
     const [canScrollDown, setCanScrollDown] = useState(false);
@@ -373,6 +377,7 @@ const EnrollmentWizardModal: React.FC<EnrollmentWizardModalProps> = ({ isOpen, o
     const handleSubmit = async () => {
         if (status === 'submitting' || status === 'success') return;
         setStatus('submitting');
+        setAvvistTekst('');
 
         // ---------------------------------------------------------
         // ALT VIA EDGE FUNCTION (DB + bekreftelsesmail + admin-varsel)
@@ -380,6 +385,7 @@ const EnrollmentWizardModal: React.FC<EnrollmentWizardModalProps> = ({ isOpen, o
         const portalPayload = buildBookingPayload(formData);
 
         try {
+            const robotbevis = await robotsjekk.hentBevis();
             const supabaseUrl = import.meta.env.VITE_SUPABASE_URL 
                 || 'https://lvcjbqmlmbmvxtskecvy.supabase.co';
             const supabaseAnonKey = import.meta.env.VITE_SUPABASE_ANON_KEY 
@@ -402,6 +408,7 @@ const EnrollmentWizardModal: React.FC<EnrollmentWizardModalProps> = ({ isOpen, o
                 },
                 body: JSON.stringify({
                     organizationSlug: 'idrettsbarna',
+                    ...(robotbevis ? { robotbevis } : {}),
                     courseId: PORTAL_FALLBACK_COURSE_ID,
                     bookingData: {
                         childFirstName: portalPayload.child_first_name,
@@ -427,6 +434,12 @@ const EnrollmentWizardModal: React.FC<EnrollmentWizardModalProps> = ({ isOpen, o
             if (!response.ok) {
                 const errText = await response.text();
                 console.error("Submit-booking Error:", response.status, errText);
+                // 403 og 429 betyr at søknaden ikke er lagret. Da må familien få vite det.
+                if (response.status === 403 || response.status === 429) {
+                    let tekst = '';
+                    try { tekst = JSON.parse(errText)?.error; } catch { /* ikke JSON */ }
+                    setAvvistTekst(tekst || 'Påmeldingen ble ikke sendt. Prøv igjen, eller ring 419 06 445.');
+                }
                 throw new Error(`Server error: ${response.status}`);
             }
 
@@ -505,6 +518,7 @@ const EnrollmentWizardModal: React.FC<EnrollmentWizardModalProps> = ({ isOpen, o
         } catch (error) {
             console.error('Påmelding feilet:', error);
             setStatus('error');
+            robotsjekk.nyttForsok();
         }
     };
 
@@ -1188,9 +1202,10 @@ const EnrollmentWizardModal: React.FC<EnrollmentWizardModalProps> = ({ isOpen, o
                                 {status === 'error' && (
                                     <div className="flex items-start gap-2 bg-amber-50 border border-amber-200 rounded-xl px-4 py-3 text-sm text-amber-800 max-w-xs text-right">
                                         <AlertCircle size={16} className="shrink-0 mt-0.5 text-amber-500" />
-                                        <span>Noe gikk galt. Din påmelding er sannsynligvis mottatt – sjekk e-posten din, eller ring <strong>419 06 445</strong>. Du kan også prøve igjen.</span>
+                                        <span>{avvistTekst || <>Noe gikk galt. Din påmelding er sannsynligvis mottatt – sjekk e-posten din, eller ring <strong>419 06 445</strong>. Du kan også prøve igjen.</>}</span>
                                     </div>
                                 )}
+                                <div ref={robotsjekk.holder} />
                                 <button
                                     onClick={handleSubmit}
                                     disabled={status === 'submitting' || status === 'success'}
@@ -1797,9 +1812,10 @@ const EnrollmentWizardModal: React.FC<EnrollmentWizardModalProps> = ({ isOpen, o
                             {status === 'error' && (
                                 <div className="flex items-start gap-2 bg-amber-950/60 border border-amber-500/30 rounded-xl px-4 py-3 text-sm text-amber-200 max-w-xs text-right">
                                     <AlertCircle size={16} className="shrink-0 mt-0.5 text-amber-400" />
-                                    <span>Noe gikk galt. Din påmelding er sannsynligvis mottatt – sjekk e-posten din, eller ring <strong>419 06 445</strong>. Du kan også prøve igjen.</span>
+                                    <span>{avvistTekst || <>Noe gikk galt. Din påmelding er sannsynligvis mottatt – sjekk e-posten din, eller ring <strong>419 06 445</strong>. Du kan også prøve igjen.</>}</span>
                                 </div>
                             )}
+                            <div ref={robotsjekk.holder} />
                             <button
                                 onClick={handleSubmit}
                                 disabled={status === 'submitting' || status === 'success'}
