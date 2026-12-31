@@ -304,7 +304,6 @@ For at barna skal få best mulig utbytte, deler vi kursene inn i tre aldersgrupp
 • Å følge instruksjoner gjennom lek
 
 **Hvordan foregår kurset?**
-• Små grupper
 • Lekbasert undervisning
 • Fokus på mestring og glede
 • Erfarne instruktører
@@ -368,7 +367,6 @@ Våre svømmekurs for barn er tilpasset barnets nivå og utvikling. Vi starter a
 • Sikkerhet og selvredning
 
 **Trygg progresjon**
-• Små grupper
 • Tydelig nivåinndeling
 • Fokus på mestring
 • Positive opplevelser i vann`,
@@ -389,10 +387,6 @@ Våre svømmekurs for barn er tilpasset barnets nivå og utvikling. Vi starter a
         {
           question: "Er foreldre med i vannet?",
           answer: "Ja, på kursene i varmtvannsbassenget (Nybegynner/Øvet) er en forelder med i vannet for å sikre trygghet og god oppfølging."
-        },
-        {
-          question: "Hvor mange barn er det på hvert kurs?",
-          answer: "Vi har små grupper for å sikre at alle blir sett. Trygghet og mestring er hovedfokuset."
         },
       ]
     }

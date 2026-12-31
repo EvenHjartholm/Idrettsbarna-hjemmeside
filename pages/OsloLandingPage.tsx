@@ -74,7 +74,7 @@ const OsloLandingPage: React.FC = () => {
                     </h1>
                     <p className="text-lg md:text-xl text-slate-600 mb-10 max-w-2xl mx-auto leading-relaxed">
                         Leter du etter svømmekurs i Oslo? <br/>
-                        **Idrettsbarna** holder til i det flotte varmtvannsbassenget på Risenga Svømmehall i Asker. Det er kun en kort kjøretur unna Oslo vest, og vel verdt turen for de gode fasilitetene og små gruppene.
+                        **Idrettsbarna** holder til i det flotte varmtvannsbassenget på Risenga Svømmehall i Asker. Det er kun en kort kjøretur unna Oslo vest, og vel verdt turen for de gode fasilitetene.
                     </p>
                     
                     <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">

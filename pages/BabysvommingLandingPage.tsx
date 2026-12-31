@@ -39,10 +39,9 @@ const BabysvommingLandingPage: React.FC<BabysvommingLandingPageProps> = ({ theme
     Vi tilbyr babysvømming på både onsdager og torsdager, med nybegynner- og øvet-nivå.
     Hva er babysvømming?
     Babysvømming er en rolig og strukturert aktivitet der foreldre og baby er sammen i vannet. Gjennom lek, sang og enkle øvelser blir babyen trygg i vann, styrkes balanse og motorikk, og foreldrene lærer sikre måter å håndtere baby i vann på. Alt skjer på babyens premisser – uten tvang eller stress.
-    Babysvømming i Asker – slik foregår kursene. Våre babysvømmekurs i Asker er bygget opp i små grupper, slik at alle får god oppfølging.
-    En typisk time inneholder: Rolig tilvenning til vann, Flyteøvelser og bevegelse, Enkle dykke- og undervannsopplevelser (alltid frivillig), Lek, sang og nærhet mellom forelder og barn. Forelder er alltid med i vannet sammen med baby.
+    Babysvømming i Asker – slik foregår kursene. En typisk time inneholder: Rolig tilvenning til vann, Flyteøvelser og bevegelse, Enkle dykke- og undervannsopplevelser (alltid frivillig), Lek, sang og nærhet mellom forelder og barn. Forelder er alltid med i vannet sammen med baby.
     Når kan baby starte på babysvømming? Baby kan starte når babyen er minst 6 uker gammel, navlen er helt grodd, og babyen veier minst 4 kg. Dette gjør at kroppen er klar for varme og aktivitet i vann.
-    Hvorfor velge babysvømming hos Lær å svømme i Asker? Fokus på trygghet og barnets signaler, Erfarne og sertifiserte instruktører, Varmt og barnevennlig basseng (34 grader), Små grupper og personlig oppfølging, Kurs på Risenga Svømmehall i Asker.
+    Hvorfor velge babysvømming hos Lær å svømme i Asker? Fokus på trygghet og barnets signaler, Erfarne og sertifiserte instruktører, Varmt og barnevennlig basseng (34 grader), Kurs på Risenga Svømmehall i Asker.
     Babysvømming Asker priser: Kr 4 255 per semester, ca. 185 kr per gang. Oppstart 6. januar 2027. Inngangsbillett til svømmehallen er ikke inkludert i kursavgiften og kommer i tillegg.
     Dekker også Bærum, Lier, Røyken, Hurum og Oslo vest.
   `;
@@ -221,10 +220,10 @@ const BabysvommingLandingPage: React.FC<BabysvommingLandingPageProps> = ({ theme
     <>
       <Helmet>
         <title>Babysvømming i Asker | Risenga Svømmehall | Idrettsbarna - Fra 6 uker</title>
-        <meta name="description" content="Babysvømming i Asker på Risenga Svømmehall. Varmt vann (34°C), små grupper og erfarne instruktører. For babyer fra 6 uker. Kr 185,- per gang. Kort vei fra Bærum, Lier og Oslo. Oppstart januar 2027." />
+        <meta name="description" content="Babysvømming i Asker på Risenga Svømmehall. Varmt vann (34°C) og erfarne instruktører. For babyer fra 6 uker. Kr 185,- per gang. Kort vei fra Bærum, Lier og Oslo. Oppstart januar 2027." />
         <link rel="canonical" href="https://www.læråsvømme.no/babysvomming-asker" />
         <meta property="og:title" content="Babysvømming i Asker | Idrettsbarna på Risenga" />
-        <meta property="og:description" content="Trygge babysvømmekurs i varmt vann på Risenga. Små grupper, erfarne instruktører. Fra 6 uker. Meld på i dag!" />
+        <meta property="og:description" content="Trygge babysvømmekurs i varmt vann på Risenga. Erfarne instruktører. Fra 6 uker. Meld på i dag!" />
         <meta property="og:url" content="https://www.læråsvømme.no/babysvomming-asker" />
         <meta property="og:type" content="website" />
         <script type="application/ld+json">
@@ -398,7 +397,6 @@ const BabysvommingLandingPage: React.FC<BabysvommingLandingPageProps> = ({ theme
                  <div className="space-y-6">
                     <h2 className={`text-3xl md:text-4xl font-serif ${colors.text}`}>Slik foregår kursene</h2>
                     <p className={`text-lg ${colors.textMuted} leading-relaxed font-light`}>
-                       Våre babysvømmekurs i Asker er bygget opp i små grupper, slik at alle får god oppfølging.
                        En typisk time inneholder:
                     </p>
                     <ul className={`space-y-4 border-l-2 ${colors.border} pl-6`}>
@@ -553,7 +551,7 @@ const BabysvommingLandingPage: React.FC<BabysvommingLandingPageProps> = ({ theme
                      { Icon: ShieldCheck, title: "Barnets signaler", text: "Fokus på trygghet og barnets premisser." },
                      { Icon: Award, title: "Erfarne instruktører", text: "Sertifiserte instruktører med lang erfaring." },
                      { Icon: ThermometerSun, title: "Varmt vann", text: "34°C barnevennlig basseng." },
-                     { Icon: Users, title: "Små grupper", text: "Tett og personlig oppfølging." },
+                     { Icon: Users, title: "God veiledning", text: "Vi viser deg hvordan, steg for steg." },
                      { Icon: MapPin, title: "Sentralt i Asker", text: "Risenga Svømmehall – kort vei fra Bærum, Lier og Oslo vest." },
                      { Icon: Sparkles, title: "Gode fasiliteter", text: "Garderober tilrettelagt for små barn." }
                   ].map((card, i) => (

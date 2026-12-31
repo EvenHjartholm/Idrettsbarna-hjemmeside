@@ -17,7 +17,7 @@ Lær å svømme tilbyr trygg og lekbasert babysvømming i Asker for babyer fra 6
 
 Kursene foregår i varmtvannsbasseng, med foreldre i vannet sammen med barnet. Fokus er trygghet, mestring og positive opplevelser i vann – på barnets premisser.
 
-Våre instruktører har lang erfaring med baby- og småbarnsvømming, og kursene holdes i små grupper for god oppfølging.
+Våre instruktører har lang erfaring med baby- og småbarnsvømming.
 
 Meld på babysvømming i Asker hos Lær å svømme / Idrettsbarna.
 

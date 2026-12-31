@@ -154,7 +154,7 @@ const BabysvommingBaerumPage: React.FC<BabysvommingBaerumPageProps> = ({ theme }
           "name": "Hvorfor velge Risenga i stedet for Bærum?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Risenga Svømmehall har et dedikert varmtvannsbasseng som holder 34 grader – perfekt temperatur for babyer. Instruktørene har over 15 års erfaring, og vi tilbyr små grupper med personlig oppfølging. Kort vei fra Bærum via E18."
+            "text": "Risenga Svømmehall har et dedikert varmtvannsbasseng som holder 34 grader – perfekt temperatur for babyer. Instruktørene har over 15 års erfaring. Kort vei fra Bærum via E18."
           }
         }
       ]
@@ -228,7 +228,7 @@ const BabysvommingBaerumPage: React.FC<BabysvommingBaerumPageProps> = ({ theme }
                        Hos Idrettsbarna holder vi kurs i det flotte varmtvannsbassenget på <strong className={`font-medium ${colors.text}`}>Risenga Svømmehall i Asker</strong> — bare en kort kjøretur fra Sandvika, Lysaker, Bekkestua og Høvik.
                     </p>
                     <p>
-                       Med 34°C varmt vann, erfarne instruktører og små grupper er Risenga et fantastisk sted for babysvømming — og mange familier fra Bærum har allerede funnet veien hit.
+                       Med 34°C varmt vann og erfarne instruktører er Risenga et fantastisk sted for babysvømming — og mange familier fra Bærum har allerede funnet veien hit.
                     </p>
                  </div>
 
@@ -348,7 +348,7 @@ const BabysvommingBaerumPage: React.FC<BabysvommingBaerumPageProps> = ({ theme }
                   {[
                      { Icon: ThermometerSun, title: "34°C varmt vann", text: "Varmtvannsbassenget på Risenga har perfekt temperatur for babyer – varmere enn vanlige basseng." },
                      { Icon: Award, title: "15+ års erfaring", text: "Instruktørene har lang erfaring med baby- og småbarnsvømming. Trygghet og kvalitet i fokus." },
-                     { Icon: Users, title: "Små grupper", text: "Tett og personlig oppfølging for hver familie. Alle får god veiledning." },
+                     { Icon: Users, title: "God veiledning", text: "Vi viser deg hvordan du holder og støtter babyen, steg for steg." },
                      { Icon: ShieldCheck, title: "Fra 6 uker", text: "Babyen kan starte allerede fra 6 ukers alder – tidligere enn hos de fleste andre tilbydere." },
                      { Icon: Navigation, title: "Rett ved E18", text: "Enkel adkomst fra Bærum via E18. God parkering rett utenfor døren." },
                      { Icon: Heart, title: "Fleksibel oppstart", text: "Du kan hoppe inn midt i kurset – prisen justeres automatisk for gjenværende dager." },
