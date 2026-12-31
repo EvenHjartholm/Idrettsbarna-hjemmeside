@@ -371,7 +371,7 @@ const HomePage: React.FC<HomePageProps> = ({ onAIFormUpdate, aiFormOverrides, th
                         "@context": "https://schema.org",
                         "@type": "Course",
                         "name": "Babysvømming i Asker",
-                        "description": "Trygg vanntilvenning for babyer fra 6 uker i 34°C varmt vann på Risenga Svømmehall. Forelder er med i vannet. Små grupper og erfarne instruktører.",
+                        "description": "Trygg vanntilvenning for babyer fra 6 uker i 34°C varmt vann på Risenga Svømmehall. Forelder er med i vannet. Erfarne instruktører.",
                         "provider": {
                             "@type": "Organization",
                             "name": "Idrettsbarna",

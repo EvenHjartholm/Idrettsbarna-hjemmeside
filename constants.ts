@@ -187,38 +187,53 @@ export const SERVICES: ServiceItem[] = [
   {
     id: "baby",
     title: "Babysvømming",
-    description: "En god stund i varmt vann for deg og babyen. Nærhet, lek og trygghet fra første dag.",
+    description: "Flyt, dykk og mestring for deg og babyen. Fra 6 uker, i 34 grader varmt vann.",
     iconName: "Baby",
     imageUrl: "/images/baby_underwater_bw.jpg",
     ageRange: "0 - 1 år",
     details: {
-      fullDescription: `**Babysvømming i Asker – en fin og nyttig aktivitet dere gjør sammen**
+      fullDescription: `**Babysvømming i Asker**
+Babysvømming er ofte babyens aller første aktivitet, og kanskje den første dere gjør sammen. Det er en fin start. I det varme vannet blir dere kjent med hverandre på en ny måte, og for hver gang merker du at dere får til mer, både du og babyen.
 
-Babysvømming er en fin og nyttig aktivitet for deg og babyen. Dere foresatte blir trygge på å håndtere babyen både over og under vann, og dere får oppleve hvor gøy det er å være i vannet sammen.
+Babyen kan begynne når den er ca. 6 uker eller eldre. Navlen må være grodd, og babyen må veie 4 kilo eller mer.
 
-Vi liker å utfordre dere litt. På kurset øver vi på fremdrift, på å flyte på mage og rygg, og på å bli trygge på dykking. Både babyen og dere voksne får kjenne på mestring.
+34 grader i vannet · Risenga svømmehall
 
-Her blir dere også kjent med andre på kurset. Kanskje har dere en barselgruppe dere vil gå sammen med?
+Dette er et halvårskurs med ${SEMESTER.kursdagerTekst}, og vi starter ${SEMESTER.oppstartKort}. Da kan du sette babysvømming som en av de faste aktivitetene deres dette halvåret.
 
-Når kurset er ferdig, har dere det så mye gøyere i vannet. Enten dere er på ferie, bader i sjøen eller tar en tur i bassenget her hjemme.
+Har kurset allerede startet? Det går fint å hoppe inn underveis. Dere blir godt tatt imot og får en fin start.
 
-**Hvem kan bli med?**
-• Babyer fra 6 uker
-• Navlen må være grodd
-• Babyen bør veie minst 4 kg
-• En forelder er alltid med i vannet
+Prisen er kr 4 255, som blir ca. 185 kr per kursdag. Fakturaen kan deles opp. Inngangen til Risenga kommer i tillegg: Den voksne betaler, og babyen går gratis.
 
-**Dette øver vi på**
-• Fremdrift i vannet
-• Å flyte på mage og rygg
-• Å bli trygge på dykking
-• Mestring for både baby og foresatte
+**Kurset er like mye for deg som for babyen**
+For de fleste som kommer til oss, er det første gang med babyen i et basseng. Da er det naturlig å være litt usikker. Hvordan holder jeg henne? Hva gjør jeg når han skal under vann?
 
-**Praktisk informasjon**
-• Varmtvannsbassenget på Risenga svømmehall i Asker
-• 34 grader i vannet
-• 30 minutter hver gang
-• Små grupper og erfarne instruktører`,
+Her blir du trygg på å håndtere babyen i vannet. Vi viser deg hvordan du holder og støtter, og du øver til du kjenner at det sitter. Når du vet hva du gjør, blir du rolig. Det merker babyen, og da blir babyen trygg sammen med deg.
+
+**Du lærer å forstå babyen din**
+På kurset lærer du å se hvor babyen har oppmerksomheten sin, og hva babyen forteller deg: når den koser seg, når den er klar for mer, og når den trenger en pause.
+
+Noen ganger gråter babyen. Det er helt greit. Du trenger ikke å stoppe gråten eller få babyen til å tenke på noe annet. Det viktige er at du er der, rolig og nær, og viser at det er lov å gråte, og at du passer på. En baby som blir møtt sånn, blir tryggere på seg selv. Og du blir tryggere som forelder.
+
+Vi gjentar øvelsene fra gang til gang. Da får babyen gode mønstre å kjenne igjen, og dere tar dem med dere videre.
+
+**Trygge over og under vann**
+Dere øver på å flyte på mage og rygg, komme dere framover og dykke. Vi tar det steg for steg, og vi liker å utfordre dere litt underveis. Det er da du merker hvor mye dere faktisk får til, både du og babyen.
+
+**Tenk på sommerferien**
+Det du lærer på kurset, har dere glede av lenge. Tenk på sommerferien, ved sjøen eller bassenget, når du kan ta med babyen uti og vite hva du gjør. Da blir bading noe dere gleder dere til sammen. Sånn sett er kurset en investering i mange fine badeturer.
+
+**To nivåer**
+Baby nybegynner er for deg som ikke har gått på kurs før. Baby øvet og videregående er for deg som har vært med en runde. Der blir det mer dykk og stup, lengre strekk, og babyen gjør mer selv.
+
+**Bli kjent med andre**
+På kurset møter du andre som er hjemme med baby. Babysvømming er også en fin aktivitet for barselgruppa. Meld dere på samme tid, så går dere sammen.
+
+**Bilder under vann**
+Even er også fotograf. I løpet av kurset tar han undervannsbilder av dere, mens Lotte dykker babyen. Du får se bildene etterpå og velger selv om du vil kjøpe dem.
+
+**Even og Lotte**
+Vi har begge jobbet med svømming for barn i over 20 år, og du møter oss hver gang.`,
       price: "Kr 4 255,-",
       duration: "30 minutter",
       location: "Risenga Svømmehall (Varmtvannsbasseng), Asker",
@@ -227,27 +242,34 @@ Når kurset er ferdig, har dere det så mye gøyere i vannet. Enten dere er på 
       whatToBring: ["Godkjent badebleie (obligatorisk)", "Håndklær", "Såpe til dusj"],
       learningGoals: ["Trygghet og dykking", "Rotasjon og balanse", "Selvberging", "Sosialt samspill"],
       startDate: "Oppstart 6. og 7. januar 2027",
-      geoIntro: "Bli med på babysvømming i Asker! En rolig og koselig stund i vannet for deg og babyen, i varmtvannsbassenget på Risenga. Fra 6 uker, i små grupper.",
       faqs: [
         {
-          question: "Hvor gammel må barnet være for å starte?",
-          answer: "Barnet kan starte fra 6 ukers alder, forutsatt at navlen er grodd og barnet veier minst 4 kg."
+          question: "Når kan vi begynne?",
+          answer: "Fra babyen er 6 uker, veier minst 4 kilo og navlen er grodd."
         },
         {
-          question: "Må forelder være med i vannet?",
-          answer: "Ja, en forelder er alltid med i vannet. Dere lærer sammen, og du blir trygg på å håndtere babyen i vann."
+          question: "Vi har aldri vært på babysvømming. Hvilket kurs velger vi?",
+          answer: "Velg nybegynner. Har dere gått på kurs før, passer øvet."
         },
         {
-          question: "Er babysvømming trygt?",
-          answer: "Ja. Erfarne instruktører viser dere hvordan, steg for steg, og dere blir trygge på å håndtere babyen både over og under vann."
+          question: "Må jeg være med i vannet?",
+          answer: "Ja, én voksen er med i vannet hele timen."
+        },
+        {
+          question: "Hva må vi ha med?",
+          answer: "Badebleie, badetøy til deg, håndklær og såpe til dusjen. Svømmebriller til deg er fint når dere dykker, så du får se babyen under vann."
+        },
+        {
+          question: "Hva koster det?",
+          answer: "Kurset koster kr 4 255 for 23 ganger, omtrent 185 kroner per gang. Du får faktura på e-post, og den kan deles opp. Inngangen til Risenga kommer i tillegg. Den voksne betaler, og babyen går gratis."
+        },
+        {
+          question: "Hva om permisjonen tar slutt før kurset gjør det?",
+          answer: "Si fra til oss, så tilpasser vi."
         },
         {
           question: "Hvilket basseng brukes?",
           answer: "Varmtvannsbassenget på Risenga svømmehall i Asker. Vannet holder 34 grader, så babyen holder seg god og varm."
-        },
-        {
-          question: "Hva trenger vi av utstyr?",
-          answer: "Dere trenger godkjent badebleie (eller tett badebukse) til barnet, håndkle og vanlig badetøy til forelder."
         }
       ]
     }
@@ -282,7 +304,6 @@ For at barna skal få best mulig utbytte, deler vi kursene inn i tre aldersgrupp
 • Å følge instruksjoner gjennom lek
 
 **Hvordan foregår kurset?**
-• Små grupper
 • Lekbasert undervisning
 • Fokus på mestring og glede
 • Erfarne instruktører
@@ -346,7 +367,6 @@ Våre svømmekurs for barn er tilpasset barnets nivå og utvikling. Vi starter a
 • Sikkerhet og selvredning
 
 **Trygg progresjon**
-• Små grupper
 • Tydelig nivåinndeling
 • Fokus på mestring
 • Positive opplevelser i vann`,
@@ -367,10 +387,6 @@ Våre svømmekurs for barn er tilpasset barnets nivå og utvikling. Vi starter a
         {
           question: "Er foreldre med i vannet?",
           answer: "Ja, på kursene i varmtvannsbassenget (Nybegynner/Øvet) er en forelder med i vannet for å sikre trygghet og god oppfølging."
-        },
-        {
-          question: "Hvor mange barn er det på hvert kurs?",
-          answer: "Vi har små grupper for å sikre at alle blir sett. Trygghet og mestring er hovedfokuset."
         },
       ]
     }

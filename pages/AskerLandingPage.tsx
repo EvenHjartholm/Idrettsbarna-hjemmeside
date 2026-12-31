@@ -18,7 +18,7 @@ const AskerLandingPage: React.FC = () => {
         <div className="min-h-screen bg-slate-50 font-sans">
             <Helmet>
                 <title>Svømmekurs i Asker | Idrettsbarna - Trygghet siden 2008</title>
-                <meta name="description" content="Babysvømming og svømmekurs i Asker. Vi er en godt etablert svømmeskole med lang erfaring på Risenga. Små grupper, erfarne instruktører og vannglede i fokus." />
+                <meta name="description" content="Babysvømming og svømmekurs i Asker. Vi er en godt etablert svømmeskole med lang erfaring på Risenga. Erfarne instruktører og vannglede i fokus." />
                 <link rel="canonical" href="https://www.læråsvømme.no/svommekurs-asker" />
                 
                 {/* Structured Data for Local Business (AI Search Optimization) */}
@@ -146,7 +146,6 @@ const AskerLandingPage: React.FC = () => {
                             <p className="text-slate-600 mb-6 text-sm">Fra 5 år +. Fra nybegynner til viderekommende teknikk.</p>
                              <ul className="text-sm text-slate-500 space-y-2 mb-8">
                                 <li className="flex gap-2 items-center"><span className="w-1.5 h-1.5 bg-orange-400 rounded-full"/>Nivådelt progresjon</li>
-                                <li className="flex gap-2 items-center"><span className="w-1.5 h-1.5 bg-orange-400 rounded-full"/>Små grupper</li>
                             </ul>
                             <button onClick={scrollToCourses} className="text-orange-600 font-semibold text-sm flex items-center gap-1 hover:gap-2 transition-all">
                                 Les mer <ArrowRight size={16} />
