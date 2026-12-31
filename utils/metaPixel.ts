@@ -9,7 +9,7 @@
  * Ingen persondata (navn, e-post, telefon, fødselsdato) sendes til Meta.
  */
 
-import { harSagtJa, sendSidevisning } from './samtykke';
+import { tillaterAnnonser, sendSidevisning } from './samtykke';
 
 const PIXEL_ID = '275364239776475';
 
@@ -50,7 +50,7 @@ async function sendToCapi(
     // serverside og bryr seg ikke om hva nettleseren har lastet. Det måtte
     // stenges her, ellers ville et «nei takk» fortsatt sendt hendelsen til
     // Meta uten at noe synlig avslørte det.
-    if (!harSagtJa()) return;
+    if (!tillaterAnnonser()) return;
 
     try {
         // Samme regionlåsing som submit-booking. Denne sender ingen

@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
+import { tillaterAnnonser } from '../utils/samtykke';
 import { createPortal } from 'react-dom';
 import { X, ChevronRight, ChevronLeft, CheckCircle, User, Baby, MapPin, FileText, Send, AlertCircle, Info, Calendar, Clock, ArrowRight, ChevronDown, ChevronUp } from 'lucide-react';
 import { Theme, EnrollmentFormData } from '../types';
@@ -479,7 +480,8 @@ const EnrollmentWizardModal: React.FC<EnrollmentWizardModalProps> = ({ isOpen, o
 
                 // Google Ads: Konverteringshandling "Skjema for potensielle salg sendt inn"
                 // transaction_id hindrer dobbelttelling ved reload av takkeside.
-                if (typeof (window as any).gtag === 'function') {
+                // Bare når annonsemåling er godtatt (kan være valgt bort i «Tilpass»).
+                if (tillaterAnnonser() && typeof (window as any).gtag === 'function') {
                     (window as any).gtag('event', 'conversion', {
                         send_to: 'AW-876796903/b9-hCJaV44IZEOe3i6ID',
                         value: price,
