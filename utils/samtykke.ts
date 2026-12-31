@@ -14,7 +14,13 @@
  * er riktig her: samtykket gjelder akkurat den enheten kapslene settes på.
  */
 
-export type Samtykke = 'ja' | 'nei';
+/**
+ * 'ja' og 'nei' gjelder alt. 'statistikk' og 'annonser' kommer fra «Tilpass»
+ * i banneret (31.12.2026): da er bare den ene delen godtatt.
+ *   statistikk → Google Analytics
+ *   annonser   → Google Ads og Meta-pikselen
+ */
+export type Samtykke = 'ja' | 'nei' | 'statistikk' | 'annonser';
 
 const NOKKEL = 'idrettsbarna_samtykke';
 
@@ -71,15 +77,27 @@ export function hentSamtykke(): Samtykke | null {
     if (!iNettleser()) return null;
     try {
         const lagret = window.localStorage.getItem(NOKKEL);
-        return lagret === 'ja' || lagret === 'nei' ? lagret : null;
+        return lagret === 'ja' || lagret === 'nei' || lagret === 'statistikk' || lagret === 'annonser' ? lagret : null;
     } catch {
         return null;
     }
 }
 
-/** Sant bare når brukeren aktivt har sagt ja. */
+/** Sant bare når brukeren aktivt har sagt ja til alt. */
 export function harSagtJa(): boolean {
     return hentSamtykke() === 'ja';
+}
+
+/** Sant når Google Analytics er godtatt. */
+export function tillaterStatistikk(): boolean {
+    const s = hentSamtykke();
+    return s === 'ja' || s === 'statistikk';
+}
+
+/** Sant når annonsemåling hos Google Ads og Meta er godtatt. */
+export function tillaterAnnonser(): boolean {
+    const s = hentSamtykke();
+    return s === 'ja' || s === 'annonser';
 }
 
 /**
@@ -87,8 +105,9 @@ export function harSagtJa(): boolean {
  * sier nei. Navnene er faste hos leverandørene; _ga_* får en målings-id
  * bakpå og fanges av prefikset.
  */
-const SPORINGSKAPSLER = ['_fbp', '_fbc', '_ga', '_gid', '_gcl_au', '_gcl_aw'];
-const SPORINGSPREFIKS = ['_ga_'];
+const STATISTIKKAPSLER = ['_ga', '_gid'];
+const ANNONSEKAPSLER = ['_fbp', '_fbc', '_gcl_au', '_gcl_aw'];
+const STATISTIKKPREFIKS = ['_ga_'];
 
 /**
  * Sletter kapslene Google og Meta har satt.
@@ -101,8 +120,13 @@ const SPORINGSPREFIKS = ['_ga_'];
  * Kapslene er satt på toppdomenet, så de må slettes både på verten og på
  * .domenet. Ellers blir de stående.
  */
-function slettSporingskapsler(): void {
+function slettSporingskapsler(hvilke: 'alle' | 'statistikk' | 'annonser' = 'alle'): void {
     if (!iNettleser()) return;
+    const SPORINGSKAPSLER = [
+        ...(hvilke !== 'annonser' ? STATISTIKKAPSLER : []),
+        ...(hvilke !== 'statistikk' ? ANNONSEKAPSLER : []),
+    ];
+    const SPORINGSPREFIKS = hvilke !== 'annonser' ? STATISTIKKPREFIKS : [];
     const vert = window.location.hostname;
     const domener = [vert, '.' + vert, '.' + vert.replace(/^www\./, '')];
     const navn = document.cookie
@@ -127,14 +151,17 @@ export function settSamtykke(svar: Samtykke): void {
         // Kan ikke lagres i privat vindu. Sporerne lastes likevel for denne
         // økta hvis de sa ja — spørsmålet kommer bare igjen neste gang.
     }
-    if (svar === 'ja') {
-        lastSporere();
-        // Siden de står på er ikke talt ennå — sporerne fantes ikke da den
-        // ble åpnet.
-        sendSidevisning();
-    } else {
+    if (svar === 'nei') {
         slettSporingskapsler();
+        return;
     }
+    // Er bare den ene delen godtatt, ryddes kapslene til den andre.
+    if (svar === 'statistikk') slettSporingskapsler('annonser');
+    if (svar === 'annonser') slettSporingskapsler('statistikk');
+    lastSporere(svar);
+    // Siden de står på er ikke talt ennå — sporerne fantes ikke da den
+    // ble åpnet.
+    sendSidevisning();
 }
 
 /**
@@ -156,6 +183,8 @@ export function nullstillSamtykke(): void {
 }
 
 let lastet = false;
+/** Om Google Analytics er satt opp i denne økta. */
+let statistikkLastet = false;
 
 function ryddAdressefeltet(): void {
     try {
@@ -176,9 +205,15 @@ function ryddAdressefeltet(): void {
  * Kalles bare når samtykket er gitt — enten ved klikk, eller ved
  * sidelasting hvis brukeren sa ja tidligere.
  */
-export function lastSporere(): void {
+export function lastSporere(svar: Samtykke | null = hentSamtykke()): void {
     if (!iNettleser() || lastet || erVelkomstside()) return;
+    // Svaret tas inn som argument fordi det ikke alltid lar seg lagre
+    // (privat vindu). Da gjelder klikket for denne økta likevel.
+    const statistikk = svar === 'ja' || svar === 'statistikk';
+    const annonser = svar === 'ja' || svar === 'annonser';
+    if (!statistikk && !annonser) return;
     lastet = true;
+    statistikkLastet = statistikk;
 
     // Google Ads og Meta leser adressefeltet selv, uansett hva vi sender
     // dem. Derfor ryddes adressefeltet før de lastes: kampanjemerkingen
@@ -189,7 +224,7 @@ export function lastSporere(): void {
     // ── Google Analytics og Google Ads ──
     const gaSkript = document.createElement('script');
     gaSkript.async = true;
-    gaSkript.src = `https://www.googletagmanager.com/gtag/js?id=${GA_ID}`;
+    gaSkript.src = `https://www.googletagmanager.com/gtag/js?id=${statistikk ? GA_ID : GOOGLE_ADS_ID}`;
     document.head.appendChild(gaSkript);
 
     const w = window as any;
@@ -207,8 +242,11 @@ export function lastSporere(): void {
     // send_page_view: false — sidevisningene sendes fra sendSidevisning(),
     // med en adresse vi selv har renset. Ellers sender Google hele
     // adressen av seg selv.
-    gtag('config', GA_ID, { send_page_view: false });
-    gtag('config', GOOGLE_ADS_ID);
+    if (statistikk) gtag('config', GA_ID, { send_page_view: false });
+    if (annonser) gtag('config', GOOGLE_ADS_ID);
+
+    // Meta-pikselen hører til annonsemålingen.
+    if (!annonser) return;
 
     // ── Meta-pikselen ──
     // Samme oppstartskode som Meta oppgir, skrevet om så den leses.
@@ -247,7 +285,9 @@ let sistSendt: string | null = null;
 export function sendSidevisning(): void {
     if (!iNettleser() || erVelkomstside()) return;
     const w = window as any;
-    const harGtag = typeof w.gtag === 'function';
+    // Sidevisningen til Google er statistikk. Er bare annonser godtatt,
+    // sendes den ikke.
+    const harGtag = statistikkLastet && typeof w.gtag === 'function';
     const harFbq = typeof w.fbq === 'function';
     if (!harGtag && !harFbq) return;
 
@@ -270,5 +310,5 @@ export function sendSidevisning(): void {
  * må svare på nytt.
  */
 export function lastSporereHvisSamtykket(): void {
-    if (harSagtJa()) lastSporere();
+    if (tillaterStatistikk() || tillaterAnnonser()) lastSporere();
 }
