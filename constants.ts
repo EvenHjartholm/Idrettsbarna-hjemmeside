@@ -193,7 +193,7 @@ export const SERVICES: ServiceItem[] = [
     ageRange: "0 - 1 år",
     details: {
       fullDescription: `**Babysvømming i Asker**
-Babysvømming er ofte babyens aller første aktivitet, og kanskje den første dere gjør sammen. Det er en fin start. I det varme vannet blir dere kjent med hverandre på en ny måte, og for hver gang merker du at dere får til mer, både du og babyen.
+For mange er babysvømming den aller første aktiviteten sammen med babyen. Det er en fin start. I det varme vannet blir dere kjent med hverandre på en ny måte, og for hver gang merker du at dere får til mer, både du og babyen.
 
 Babyen kan begynne når den er ca. 6 uker eller eldre. Navlen må være grodd, og babyen må veie 4 kilo eller mer.
 
