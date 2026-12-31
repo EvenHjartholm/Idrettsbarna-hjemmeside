@@ -22,6 +22,12 @@ import { hentSamtykke, settSamtykke, lastSporereHvisSamtykket } from '../utils/s
  *
  * Knappene er likeverdige med vilje. Et «nei» som er grått og lite, mens
  * «ja» lyser, er ikke et reelt valg.
+ *
+ * 31.12.2026 (Even): «Godta» er gjort tydeligst – fylt og med kraftigere
+ * skrift – men «Bare nødvendige» er fortsatt like høy, like lett å treffe og
+ * står rett ved siden av. På kurssidene lå den faste «Se kurstidene»-linjen
+ * (ca. 130 piksler) oppå knappene, så ingen av valgene kunne tas. Boksen
+ * ligger nå over den.
  */
 const SamtykkeBanner: React.FC = () => {
     const [vises, setVises] = useState(false);
@@ -44,19 +50,19 @@ const SamtykkeBanner: React.FC = () => {
         <div
             role="dialog"
             aria-label="Informasjonskapsler"
-            /* pb-24 på mobil: nettstedet har sin egen faste bunnlinje med
-               «Til kurstider» og «Kontakt oss», 67 piksler høy. Uten dette
-               havner samtykkeknappene i samme strek som dem, og «Bare nødvendige»
-               blir vanskelig å treffe. Et valg som er vanskelig å ta er
-               ikke et reelt valg. */
-            className="fixed inset-x-0 bottom-0 z-[100] p-3 pb-24 sm:p-4 animate-fade-in"
+            /* pb-36 på mobil: nettstedet har sin egen faste bunnlinje. På
+               forsiden er den 67 piksler høy, på kurssidene ca. 130 («Se
+               kurstidene»). Uten dette havner samtykkeknappene under den.
+               Et valg som er vanskelig å ta er ikke et reelt valg.
+               z-[110] holder boksen over bunnlinjen (z-[100]). */
+            className="fixed inset-x-0 bottom-0 z-[110] p-3 pb-36 sm:p-4 lg:pb-4 pointer-events-none animate-fade-in"
         >
             {/* Midtstilt nederst, og hvit uten gjennomsiktighet. Et samtykke
                 som er lett å overse er ikke et reelt valg — boksen skal ses,
                 den skal bare ikke ta halve siden. */}
-            <div className="max-w-xl mx-auto bg-white rounded-xl border border-slate-200 shadow-2xl px-4 py-3 flex flex-col sm:flex-row sm:items-center gap-3">
+            <div className="pointer-events-auto max-w-xl mx-auto bg-white rounded-2xl border border-slate-200 shadow-2xl px-4 py-3 flex flex-col sm:flex-row sm:items-center gap-3">
                 <p className="text-[13px] text-slate-600 leading-snug font-light flex-1">
-                    Cookies gir oss statistikk og viser hvilke annonser hos Google og Meta som virker.{' '}
+                    Vi bruker cookies til statistikk og annonsemåling hos Google og Meta.{' '}
                     <Link
                         to="/personvern"
                         className="text-slate-900 underline underline-offset-2 hover:no-underline"
@@ -65,16 +71,16 @@ const SamtykkeBanner: React.FC = () => {
                     </Link>
                 </p>
 
-                <div className="flex gap-1.5 shrink-0">
+                <div className="flex gap-2 shrink-0">
                     <button
                         onClick={() => svar('ja')}
-                        className="flex-1 sm:flex-none px-3.5 py-3 sm:py-1.5 rounded-full bg-slate-900 text-white text-[13px] font-medium hover:bg-slate-800 transition-colors whitespace-nowrap"
+                        className="flex-1 sm:flex-none px-5 py-3 sm:py-2 rounded-full bg-slate-900 text-white text-sm font-semibold shadow-md hover:bg-slate-800 transition-colors whitespace-nowrap"
                     >
                         Godta
                     </button>
                     <button
                         onClick={() => svar('nei')}
-                        className="flex-1 sm:flex-none px-3.5 py-3 sm:py-1.5 rounded-full bg-white text-slate-700 text-[13px] font-medium border border-slate-300 hover:bg-slate-50 transition-colors whitespace-nowrap"
+                        className="flex-1 sm:flex-none px-4 py-3 sm:py-2 rounded-full bg-white text-slate-700 text-sm font-medium border border-slate-300 hover:bg-slate-50 transition-colors whitespace-nowrap"
                     >
                         Bare nødvendige
                     </button>
