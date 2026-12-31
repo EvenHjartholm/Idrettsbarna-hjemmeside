@@ -1188,7 +1188,7 @@ const EnrollmentWizardModal: React.FC<EnrollmentWizardModalProps> = ({ isOpen, o
                                 {status === 'error' && (
                                     <div className="flex items-start gap-2 bg-amber-50 border border-amber-200 rounded-xl px-4 py-3 text-sm text-amber-800 max-w-xs text-right">
                                         <AlertCircle size={16} className="shrink-0 mt-0.5 text-amber-500" />
-                                        <span>Noe gikk galt. Din påmelding er sannsynligvis mottatt – sjekk e-posten din, eller ring <strong>419 06 445</strong>. Du kan også prøve igjen.</span>
+                                        <span>Påmeldingen ble ikke bekreftet. Du er ikke påmeldt før du har fått e-post fra oss. Prøv igjen om litt, eller ring <strong>419 06 445</strong>.</span>
                                     </div>
                                 )}
                                 <button
@@ -1797,7 +1797,7 @@ const EnrollmentWizardModal: React.FC<EnrollmentWizardModalProps> = ({ isOpen, o
                             {status === 'error' && (
                                 <div className="flex items-start gap-2 bg-amber-950/60 border border-amber-500/30 rounded-xl px-4 py-3 text-sm text-amber-200 max-w-xs text-right">
                                     <AlertCircle size={16} className="shrink-0 mt-0.5 text-amber-400" />
-                                    <span>Noe gikk galt. Din påmelding er sannsynligvis mottatt – sjekk e-posten din, eller ring <strong>419 06 445</strong>. Du kan også prøve igjen.</span>
+                                    <span>Påmeldingen ble ikke bekreftet. Du er ikke påmeldt før du har fått e-post fra oss. Prøv igjen om litt, eller ring <strong>419 06 445</strong>.</span>
                                 </div>
                             )}
                             <button
