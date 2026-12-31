@@ -122,7 +122,7 @@ const SamtykkeBanner: React.FC = () => {
                     {tilpass ? (
                         <>
                             <button onClick={lagreValg} className={knappNei}>
-                                Lagre valg
+                                Godta valg
                             </button>
                             <button onClick={() => svar('ja')} className={knappJa}>
                                 Godta alle
