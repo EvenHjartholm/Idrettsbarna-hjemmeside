@@ -24,10 +24,12 @@ import { hentSamtykke, settSamtykke, lastSporereHvisSamtykket } from '../utils/s
  * «ja» lyser, er ikke et reelt valg.
  *
  * 31.12.2026 (Even): «Godta» er gjort tydeligst – fylt og med kraftigere
- * skrift – men «Bare nødvendige» er fortsatt like høy, like lett å treffe og
+ * skrift – men nei-knappen er fortsatt like høy, like lett å treffe og
  * står rett ved siden av. På kurssidene lå den faste «Se kurstidene»-linjen
  * (ca. 130 piksler) oppå knappene, så ingen av valgene kunne tas. Boksen
  * ligger nå over den.
+ *
+ * 31.12.2026 (Even): «Bare nødvendige» heter nå «Avvis».
  */
 const SamtykkeBanner: React.FC = () => {
     const [vises, setVises] = useState(false);
@@ -82,7 +84,7 @@ const SamtykkeBanner: React.FC = () => {
                         onClick={() => svar('nei')}
                         className="flex-1 sm:flex-none px-4 py-3 sm:py-2 rounded-full bg-white text-slate-700 text-sm font-medium border border-slate-300 hover:bg-slate-50 transition-colors whitespace-nowrap"
                     >
-                        Bare nødvendige
+                        Avvis
                     </button>
                 </div>
             </div>
